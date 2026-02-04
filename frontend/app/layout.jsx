@@ -14,8 +14,9 @@ export default function RootLayout({ children }) {
     return (
       <html lang="en">
         <head>
-          <title>Login - AeroIntel</title>
+          <title>Login - SKYLYTICS</title>
           <meta name="description" content="Sign in to access Aviation Intelligence Platform" />
+          <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         </head>
         <body>
           {children}
@@ -28,13 +29,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <title>AeroIntel - Aviation Intelligence Platform</title>
+        <title>SKYLYTICS - Aviation Intelligence Platform</title>
         <meta name="description" content="AI-Driven Market Intelligence Platform for Aviation" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </head>
       <body>
         <div style={{ display: 'flex', minHeight: '100vh' }}>
           <Navbar />
-          <div style={{ flex: 1, marginLeft: '80px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flex: 1, marginLeft: '240px', display: 'flex', flexDirection: 'column' }}>
             <Header />
             <main style={{ flex: 1, overflow: 'auto' }}>
               {children}

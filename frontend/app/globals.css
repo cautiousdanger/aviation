@@ -1,4 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Primary Colors - Orange/Coral Theme */
+  --primary: #FF6B35;
+  --primary-light: #FF8C5A;
+  --primary-dark: #E55A2B;
+  --primary-gradient: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+  
+  /* Background Colors */
+  --bg-main: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 25%, #FFF0E8 50%, #FFFAF8 75%, #FFF5F0 100%);
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-card-solid: #FFFFFF;
+  --bg-sidebar: rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.65);
+  --bg-glass-hover: rgba(255, 255, 255, 0.8);
+  
+  /* Text Colors */
+  --text-primary: #2D3748;
+  --text-secondary: #718096;
+  --text-muted: #A0AEC0;
+  
+  /* Accent Colors */
+  --success: #48BB78;
+  --warning: #F6AD55;
+  --danger: #FC8181;
+  --info: #63B3ED;
+  
+  /* Glassmorphism */
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-blur: blur(20px);
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
 
 * {
   box-sizing: border-box;
@@ -10,13 +55,14 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0a1628 0%, #0f1f2e 50%, #0a1a20 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 25%, #FFF0E8 50%, #FFFAF8 75%, #FFF5F0 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
   height: 100%;
   min-height: 100vh;
 }
@@ -36,20 +82,65 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 25, 35, 0.5);
+  background: rgba(255, 240, 232, 0.5);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(74, 222, 128, 0.3);
+  background: rgba(255, 107, 53, 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 222, 128, 0.5);
+  background: var(--primary);
 }
 
 ::selection {
-  background: rgba(74, 222, 128, 0.3);
-  color: white;
+  background: rgba(255, 107, 53, 0.2);
+  color: var(--text-primary);
+}
+
+/* Glassmorphism Card Utility Class */
+.glass-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: var(--bg-glass-hover);
+  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.1);
+}
+
+/* Utility Classes */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 24px;
+}
+
+.gradient-text {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button Styles */
+button {
+  font-family: inherit;
+}
+
+/* Input Styles */
+input, select, textarea {
+  font-family: inherit;
 }

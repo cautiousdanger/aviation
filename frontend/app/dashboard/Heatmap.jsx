@@ -1,9 +1,23 @@
 import styles from './Heatmap.module.css'
 
 export default function Heatmap() {
-  // Mock heatmap data
-  const airlines = ['Indigo', 'Air India', 'SpiceJet', 'Vistara', 'GoAir']
-  const themes = ['Hiring', 'Expansion', 'Financial', 'Operations', 'Safety']
+  // Airlines for heatmap
+  const airlines = ['Indigo', 'Air India', 'SpiceJet', 'Vistara', 'GoAir', 'Akasa Air']
+  
+  // Backend themes matching backend/src/config/themes.py
+  const themes = [
+    'Hiring', 
+    'Firing', 
+    'Fleet Expansion', 
+    'Market Competition', 
+    'Pilot Training Demand', 
+    'Operational Efficiency', 
+    'Regulatory Compliance', 
+    'Financial Performance', 
+    'Route Expansion', 
+    'Technology & Innovation', 
+    'Safety & Security'
+  ]
 
   const getIntensity = (airline, theme) => {
     // Mock intensity calculation

@@ -1,66 +1,58 @@
 .container {
   min-height: calc(100vh - 80px);
   padding: 2rem;
-  background: linear-gradient(135deg, #0a1628 0%, #0f1f2e 50%, #0a1a20 100%);
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.header {
-  margin-bottom: 2rem;
-}
-
-.title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(90deg, #ffffff, #4ade80);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.subtitle {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 1.1rem;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
 }
 
-/* Section Styles */
+/* Section Styles - Glassmorphism */
 .themeSection,
 .recorderSection,
 .transcriptionSection,
 .analyzingSection {
-  background: rgba(20, 30, 45, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  background: var(--bg-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
   padding: 24px;
-  backdrop-filter: blur(20px);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: all 0.3s ease;
+}
+
+.themeSection:hover,
+.recorderSection:hover,
+.transcriptionSection:hover {
+  background: var(--bg-glass-hover);
 }
 
 .sectionTitle {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
 .sectionIcon {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .sectionDesc {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
   margin-bottom: 20px;
 }
 
@@ -76,27 +68,27 @@
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
-  background: rgba(15, 25, 40, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: left;
 }
 
 .themeCard:hover {
-  background: rgba(25, 40, 60, 0.8);
-  border-color: rgba(74, 222, 128, 0.3);
-  color: #ffffff;
+  background: rgba(255, 107, 53, 0.05);
+  border-color: rgba(255, 107, 53, 0.3);
+  color: var(--text-primary);
   transform: translateY(-2px);
 }
 
 .themeCard.selected {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(74, 222, 128, 0.1));
-  border-color: rgba(74, 222, 128, 0.5);
-  color: #4ade80;
-  box-shadow: 0 0 25px rgba(74, 222, 128, 0.2);
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 140, 90, 0.08));
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.15);
 }
 
 .themeIcon {
@@ -110,22 +102,17 @@
   line-height: 1.3;
 }
 
-/* Recorder Section */
-.recorderSection {
-  /* inherits from base */
-}
-
 /* Transcription */
 .transcriptionBox {
   padding: 20px;
-  background: rgba(15, 25, 40, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 4px solid #4ade80;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
 }
 
 .transcriptionBox p {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -143,8 +130,8 @@
 .analyzingSpinner {
   width: 60px;
   height: 60px;
-  border: 4px solid rgba(74, 222, 128, 0.2);
-  border-top-color: #4ade80;
+  border: 4px solid rgba(255, 107, 53, 0.2);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 24px;
@@ -157,14 +144,14 @@
 }
 
 .analyzingCard h3 {
-  color: #ffffff;
+  color: var(--text-primary);
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 8px;
 }
 
 .analyzingCard p {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -174,11 +161,11 @@
     padding: 1rem;
   }
 
-  .themeGrid {
-    grid-template-columns: 1fr;
+  .content {
+    max-width: 100%;
   }
 
-  .title {
-    font-size: 2rem;
+  .themeGrid {
+    grid-template-columns: 1fr;
   }
 }

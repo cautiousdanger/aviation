@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import axios from 'axios'
 import styles from './VoiceRecorder.module.css'
 
@@ -9,8 +9,57 @@ export default function VoiceRecorder({ onTranscription, onRecordingState }) {
   const [audioBlob, setAudioBlob] = useState(null)
   const [audioUrl, setAudioUrl] = useState(null)
   const [isProcessing, setIsProcessing] = useState(false)
+  const [showGreeting, setShowGreeting] = useState(true)
+  const [userName, setUserName] = useState('')
+  const [userGender, setUserGender] = useState('male')
   const mediaRecorderRef = useRef(null)
   const chunksRef = useRef([])
+
+  useEffect(() => {
+    // Get user info from localStorage
+    const userStr = localStorage.getItem('user')
+    if (userStr) {
+      const user = JSON.parse(userStr)
+      setUserName(user.name || 'User')
+      setUserGender(user.gender || 'male')
+    }
+    
+    // Preload voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices()
+    }
+  }, [])
+
+  const speakGreeting = () => {
+    const greetingText = userGender === 'female' 
+      ? `Welcome Madam ${userName}` 
+      : `Welcome Sir ${userName}`
+    
+    if ('speechSynthesis' in window) {
+      // Cancel any ongoing speech
+      window.speechSynthesis.cancel()
+      
+      const utterance = new SpeechSynthesisUtterance(greetingText)
+      utterance.rate = 0.9
+      utterance.pitch = 1
+      utterance.volume = 1
+      utterance.lang = 'en-US'
+      
+      // Try to get a good voice
+      const voices = window.speechSynthesis.getVoices()
+      if (voices.length > 0) {
+        const preferredVoice = voices.find(voice => 
+          voice.lang.includes('en') && (voice.name.includes('Google') || voice.name.includes('Microsoft') || voice.name.includes('Samantha'))
+        ) || voices.find(voice => voice.lang.includes('en'))
+        
+        if (preferredVoice) {
+          utterance.voice = preferredVoice
+        }
+      }
+      
+      window.speechSynthesis.speak(utterance)
+    }
+  }
 
   const startRecording = async () => {
     try {
@@ -66,12 +115,22 @@ export default function VoiceRecorder({ onTranscription, onRecordingState }) {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        timeout: 120000, // 2 minutes timeout for transcription + analysis
       })
+
+      if (response.data.error) {
+        throw new Error(response.data.error)
+      }
 
       onTranscription(response.data)
     } catch (error) {
       console.error('Transcription error:', error)
-      alert('Failed to transcribe audio. Please try again.')
+      const errorMessage = error.response?.data?.error || 
+                          error.response?.data?.detail || 
+                          error.message || 
+                          'Failed to transcribe audio. Please check your connection and try again.'
+      alert(errorMessage)
+      onTranscription(null)
     } finally {
       setIsProcessing(false)
     }
@@ -86,59 +145,121 @@ export default function VoiceRecorder({ onTranscription, onRecordingState }) {
     onTranscription(null)
   }
 
+  const greeting = userGender === 'female' ? 'Welcome Madam' : 'Welcome Sir'
+
+  const handleWalkieTalkieClick = () => {
+    if (showGreeting) {
+      // Speak the greeting when tapped
+      speakGreeting()
+      setShowGreeting(false)
+    } else if (!isRecording && !audioBlob) {
+      startRecording()
+    } else if (isRecording) {
+      stopRecording()
+    }
+  }
+
   return (
     <div className={styles.recorder}>
-      <div className={styles.controls}>
-        {!isRecording && !audioBlob && (
-          <button
-            onClick={startRecording}
-            className={`${styles.button} ${styles.recordButton}`}
-          >
-            <span className={styles.buttonIcon}>🎤</span>
-            Start Recording
-          </button>
-        )}
+      {/* Walkie Talkie Interface */}
+      <div className={styles.walkieTalkie}>
+        <div className={styles.walkieBody}>
+          {/* Antenna */}
+          <div className={styles.antenna}>
+            <div className={styles.antennaLight}></div>
+          </div>
+          
+          {/* Top Badge */}
+          <div className={styles.topBadge}>
+            <span>SKYLYTICS</span>
+          </div>
 
-        {isRecording && (
-          <button
-            onClick={stopRecording}
-            className={`${styles.button} ${styles.stopButton}`}
-          >
-            <span className={styles.buttonIcon}>⏹</span>
-            Stop Recording
-          </button>
-        )}
+          {/* Screen */}
+          <div className={styles.walkieScreen}>
+            <div className={styles.screenInner}>
+              {showGreeting ? (
+                <div className={styles.greetingText}>
+                  <span className={styles.greetingLine}>{greeting}</span>
+                  <span className={styles.greetingSubline}>{userName}</span>
+                </div>
+              ) : isRecording ? (
+                <div className={styles.recordingDisplay}>
+                  <span className={styles.recordingPulse}></span>
+                  <span>Recording...</span>
+                </div>
+              ) : audioBlob ? (
+                <div className={styles.readyDisplay}>
+                  <span>✓ Ready to process</span>
+                </div>
+              ) : (
+                <div className={styles.idleDisplay}>
+                  <span>Press to talk</span>
+                </div>
+              )}
+            </div>
+            <div className={styles.screenReflection}></div>
+          </div>
 
-        {audioBlob && !isRecording && (
-          <>
+          {/* Main Button */}
+          <div className={styles.buttonContainer}>
             <button
-              onClick={handleTranscribe}
-              disabled={isProcessing}
-              className={`${styles.button} ${styles.transcribeButton}`}
+              onClick={handleWalkieTalkieClick}
+              className={`${styles.walkieButton} ${isRecording ? styles.recording : ''} ${showGreeting ? styles.greeting : ''}`}
             >
-              {isProcessing ? 'Processing...' : 'Transcribe'}
+              <div className={styles.walkieButtonInner}>
+                {showGreeting ? '👋' : isRecording ? '⏹' : '🎤'}
+              </div>
+              <div className={styles.buttonRing}></div>
             </button>
-            <button
-              onClick={resetRecording}
-              className={`${styles.button} ${styles.resetButton}`}
-            >
-              Reset
-            </button>
-          </>
-        )}
+          </div>
+
+          {/* Speaker Grille */}
+          <div className={styles.speakerGrille}>
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className={styles.grilleLine}></div>
+            ))}
+          </div>
+
+          {/* Side Buttons */}
+          <div className={styles.sideButtons}>
+            <div className={styles.sideButton}></div>
+            <div className={styles.sideButton}></div>
+          </div>
+        </div>
+
+        {/* Instructions */}
+        <p className={styles.walkieInstruction}>
+          {isRecording 
+            ? 'Tap to stop recording' 
+            : audioBlob 
+              ? 'Process or reset recording'
+              : 'Tap to start recording'}
+        </p>
       </div>
 
-      {audioUrl && (
-        <div className={styles.audioPreview}>
-          <p className={styles.audioLabel}>Audio Preview:</p>
-          <audio controls src={audioUrl} className={styles.audioPlayer} />
+      {/* Action Buttons - Show after recording */}
+      {audioBlob && !isRecording && !showGreeting && (
+        <div className={styles.controls}>
+          <button
+            onClick={handleTranscribe}
+            disabled={isProcessing}
+            className={`${styles.button} ${styles.transcribeButton}`}
+          >
+            {isProcessing ? 'Processing...' : '✨ Transcribe & Analyze'}
+          </button>
+          <button
+            onClick={resetRecording}
+            className={`${styles.button} ${styles.resetButton}`}
+          >
+            🔄 Reset
+          </button>
         </div>
       )}
 
-      {isRecording && (
-        <div className={styles.recordingIndicator}>
-          <span className={styles.pulse}></span>
-          Recording...
+      {audioUrl && !showGreeting && (
+        <div className={styles.audioPreview}>
+          <p className={styles.audioLabel}>Audio Preview:</p>
+          <audio controls src={audioUrl} className={styles.audioPlayer} />
         </div>
       )}
     </div>

@@ -11,7 +11,7 @@
     gap: 12px;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 
@@ -19,12 +19,20 @@
     font-size: 1.75rem;
 }
 
-/* Summary Card */
+/* Summary Card - Glassmorphism */
 .summaryCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.summaryCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .cardTitle {
@@ -33,12 +41,12 @@
     gap: 10px;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 16px;
 }
 
 .summaryText {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--text-secondary);
     line-height: 1.7;
     font-size: 1rem;
     margin-bottom: 16px;
@@ -47,10 +55,10 @@
 .themeTag {
     display: inline-block;
     padding: 8px 16px;
-    background: rgba(74, 222, 128, 0.15);
-    border: 1px solid rgba(74, 222, 128, 0.3);
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.3);
     border-radius: 20px;
-    color: #4ade80;
+    color: var(--primary);
     font-size: 0.9rem;
     font-weight: 500;
 }
@@ -63,16 +71,24 @@
 }
 
 .metricCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.metricCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .metricTitle {
     font-size: 1rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text-secondary);
     margin-bottom: 16px;
 }
 
@@ -91,7 +107,7 @@
 
 .sentimentScore {
     font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
 }
 
 .sentimentBars {
@@ -109,21 +125,21 @@
 .sentimentBar>span:first-child {
     width: 70px;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-secondary);
 }
 
 .sentimentBar>span:last-child {
     width: 40px;
     text-align: right;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--text-primary);
     font-weight: 600;
 }
 
 .barTrack {
     flex: 1;
     height: 8px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #E2E8F0;
     border-radius: 4px;
     overflow: hidden;
 }
@@ -160,12 +176,12 @@
     transform: translate(-50%, -50%);
     font-size: 1.75rem;
     font-weight: 700;
-    color: #4ade80;
+    color: var(--primary);
 }
 
 .confidenceLabel {
     margin-top: 12px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
     font-size: 0.9rem;
 }
 
@@ -177,10 +193,18 @@
 }
 
 .tagsCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.tagsCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .tagsList {
@@ -191,30 +215,38 @@
 
 .keywordTag {
     padding: 8px 16px;
-    background: rgba(99, 102, 241, 0.2);
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    background: rgba(99, 179, 237, 0.15);
+    border: 1px solid rgba(99, 179, 237, 0.3);
     border-radius: 20px;
-    color: #a5b4fc;
+    color: #3182CE;
     font-size: 0.9rem;
     font-weight: 500;
 }
 
 .themeTagItem {
     padding: 8px 16px;
-    background: rgba(74, 222, 128, 0.15);
-    border: 1px solid rgba(74, 222, 128, 0.3);
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.3);
     border-radius: 20px;
-    color: #4ade80;
+    color: var(--primary);
     font-size: 0.9rem;
     font-weight: 500;
 }
 
 /* Market Signals */
 .signalsCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.signalsCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .signalsList {
@@ -228,14 +260,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px 20px;
-    background: rgba(15, 25, 40, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
+    background: rgba(230, 230, 230, 0.7);
+    border: 1px solid rgba(200, 200, 200, 0.6);
+    border-radius: var(--radius-lg);
     transition: all 0.3s ease;
 }
 
 .signalItem:hover {
-    background: rgba(20, 35, 55, 0.8);
+    background: rgba(220, 220, 220, 0.8);
     transform: translateX(8px);
 }
 
@@ -251,7 +283,7 @@
 }
 
 .signalText {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
     font-size: 0.95rem;
 }
 
@@ -259,16 +291,103 @@
     font-size: 0.85rem;
     font-weight: 600;
     padding: 6px 14px;
-    background: rgba(255, 255, 255, 0.05);
     border-radius: 20px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* Relationship Cards */
+.relationshipCard {
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.relationshipCard:hover {
+    background: var(--bg-glass-hover);
+}
+
+.relationshipList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.relationshipItem {
+    padding: 16px;
+    background: rgba(230, 230, 230, 0.7);
+    border: 1px solid rgba(200, 200, 200, 0.6);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.relationshipItem:hover {
+    background: rgba(220, 220, 220, 0.8);
+    transform: translateX(4px);
+}
+
+.relationshipHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.relationshipPrimary {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.relationshipCount {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+}
+
+.relationshipTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.relationshipTag {
+    padding: 6px 12px;
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 16px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.relationshipTag:hover {
+    background: rgba(255, 107, 53, 0.2);
+    transform: scale(1.05);
 }
 
 /* Predictions */
 .predictionsCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.predictionsCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .predictionsList {
@@ -290,20 +409,20 @@
 }
 
 .predictionEvent {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
     font-size: 0.95rem;
     font-weight: 500;
 }
 
 .predictionProb {
-    color: #4ade80;
+    color: var(--primary);
     font-size: 1.1rem;
     font-weight: 700;
 }
 
 .predictionBar {
     height: 10px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #E2E8F0;
     border-radius: 5px;
     overflow: hidden;
 }
@@ -317,10 +436,18 @@
 
 /* Airlines */
 .airlinesCard {
-    background: rgba(20, 30, 45, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 20px !important;
-    padding: 24px !important;
+    background: var(--bg-glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: all 0.3s ease;
+}
+
+.airlinesCard:hover {
+    background: var(--bg-glass-hover);
 }
 
 .airlinesList {
@@ -331,15 +458,15 @@
 
 .airlineItem {
     padding: 20px;
-    background: rgba(15, 25, 40, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
+    background: rgba(230, 230, 230, 0.7);
+    border: 1px solid rgba(200, 200, 200, 0.6);
+    border-radius: var(--radius-lg);
     transition: all 0.3s ease;
 }
 
 .airlineItem:hover {
-    background: rgba(20, 35, 55, 0.8);
-    border-color: rgba(74, 222, 128, 0.2);
+    background: rgba(220, 220, 220, 0.8);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .airlineHeader {
@@ -352,7 +479,7 @@
 .airlineName {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .airlineRelevance {
@@ -370,20 +497,20 @@
 
 .airlineSignalTag {
     padding: 6px 12px;
-    background: rgba(99, 102, 241, 0.15);
-    border: 1px solid rgba(99, 102, 241, 0.25);
+    background: rgba(99, 179, 237, 0.1);
+    border: 1px solid rgba(99, 179, 237, 0.3);
     border-radius: 16px;
-    color: #a5b4fc;
+    color: #3182CE;
     font-size: 0.8rem;
 }
 
 /* Timestamp */
 .timestamp {
     text-align: center;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text-muted);
     font-size: 0.85rem;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* Responsive */
